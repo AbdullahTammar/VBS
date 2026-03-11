@@ -1,0 +1,20 @@
+{
+  "name": "kamel-backend",
+  "version": "1.0.0",
+  "description": "Simple Node.js backend for VPS connectivity test",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "init-db": "node src/db/init.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "pg": "^8.12.0"
+  }
+}
