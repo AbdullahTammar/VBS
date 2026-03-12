@@ -56,7 +56,22 @@ Open **http://localhost:3000**. You should see:
 
 ---
 
-## Deploy on Hostinger VPS
+## Deploy with Dokploy (Docker)
+
+The repo includes a **Dockerfile** that builds the frontend and runs the backend (serving the app on one port).
+
+1. In **Dokploy**, create or edit your application and set **Build Type** to **Dockerfile** (not Nixpacks).
+2. Set **Dockerfile path** to `Dockerfile` (repo root).
+3. Add environment variable in Dokploy:
+   - `DATABASE_URL` = your PostgreSQL URL (use the **internal** Hostinger URL when the app runs on the same VPS, e.g. `postgresql://user:user@kamel-system-testdb-u3focl:5432/testdp`).
+4. Deploy. The app listens on **port 5000**; ensure Dokploy maps it correctly.
+
+After the first deploy, run the DB init once (e.g. via Dokploy shell or one-off container):  
+`node src/db/init.js` (with the same `DATABASE_URL`).
+
+---
+
+## Deploy on Hostinger VPS (manual)
 
 1. **Backend**
    - Upload the `backend` folder (or clone the repo).
